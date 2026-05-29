@@ -1,0 +1,11 @@
+<div class="detalle-card">
+  <h2>{{ receta().titulo }}</h2>
+  <hr>
+  <h4>Ingredientes:</h4>
+  <p>{{ receta().ingredientes }}</p>
+  
+  <h4>Pasos de preparación:</h4>
+  <p>{{ receta().pasos }}</p>
+  
+  <button (click)="cerrar.emit()" class="btn-cerrar">Ocultar Detalle</button>
+</div>
