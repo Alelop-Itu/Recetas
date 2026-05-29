@@ -1,1 +1,25 @@
-<p>form-receta works!</p>
+<div class="form-contenedor">
+  <h3>{{ recetaAEditar() ? '?? Editar Receta' : '? Nueva Receta' }}</h3>
+
+  <div class="campo">
+    <label>Título</label>
+    <input #tituloInput type="text" [value]="titulo" placeholder="Ej: Locro de Papa..." />
+  </div>
+
+  <div class="campo">
+    <label>Ingredientes</label>
+    <textarea #ingredientesInput [value]="ingredientes" placeholder="Ej: Papas, queso, leche..." rows="3"></textarea>
+  </div>
+
+  <div class="campo">
+    <label>Pasos de preparación</label>
+    <textarea #pasosInput [value]="pasos" placeholder="Describe los pasos..." rows="4"></textarea>
+  </div>
+
+  <button class="btn-guardar" (click)="guardarReceta(tituloInput.value, ingredientesInput.value, pasosInput.value)">
+    ?? Guardar Receta
+  </button>
+  <button class="btn-cerrar" (click)="guardado.emit()">
+    Cancelar
+  </button>
+</div>

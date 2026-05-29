@@ -1,137 +1,321 @@
-/* Estilos Generales y Navbar */
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f7f6;
-  margin: 0;
-  color: #333;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --crema: #f5f0e8;
+  --crema-oscura: #ede5d0;
+  --terracota: #c0622a;
+  --terracota-claro: #e07a45;
+  --marron: #5c3d2e;
+  --marron-claro: #8b6347;
+  --oliva: #6b7c4f;
+  --oliva-claro: #9aad72;
+  --texto: #3a2a1e;
+  --texto-suave: #7a5c47;
 }
 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--crema);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(192,98,42,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(107,124,79,0.06) 0%, transparent 60%);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+/* ── NAVBAR ── */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #2c3e50;
-  color: white;
-  padding: 1rem 2rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  background-color: var(--marron);
+  background-image: linear-gradient(135deg, var(--marron) 0%, #3a2318 100%);
+  color: var(--crema);
+  padding: 1rem 2.5rem;
+  box-shadow: 0 3px 12px rgba(58,35,24,0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.navbar h1 {
-  margin: 0;
-  font-size: 1.5rem;
+.nav-marca h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--crema);
+}
+
+.nav-marca h1 span {
+  color: var(--terracota-claro);
+}
+
+.enlaces {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .enlaces a {
-  color: #b8c2cc;
+  color: var(--crema-oscura);
   text-decoration: none;
-  margin-left: 20px;
-  font-weight: 600;
-  transition: color 0.3s;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.25s;
 }
 
-.enlaces a:hover, .enlaces a.activo {
-  color: #42b983;
+.enlaces a:hover,
+.enlaces a.activo {
+  background-color: var(--terracota);
+  color: white;
 }
 
-/* Contenido Principal */
+/* ── CONTENIDO ── */
 .contenido {
-  padding: 2rem;
+  padding: 2.5rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.contenedor-principal {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-}
-
-/* Tarjetas de Recetas */
-.receta-item {
-  background: white;
-  padding: 1.2rem;
-  margin-bottom: 15px;
-  border-radius: 8px;
+/* ── HERO BANNER ── */
+.hero-banner {
+  background: linear-gradient(135deg, var(--marron) 0%, var(--terracota) 100%);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  margin-bottom: 2.5rem;
+  color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 8px 24px rgba(92,61,46,0.25);
+}
+
+.hero-texto h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.hero-texto p {
+  font-size: 1rem;
+  opacity: 0.85;
+  font-weight: 300;
+}
+
+.hero-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* ── GRID PRINCIPAL ── */
+.contenedor-principal {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ── TÍTULO SECCIÓN ── */
+.lista h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--marron);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--crema-oscura);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── TARJETAS DE RECETA ── */
+.receta-item {
+  background: white;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid var(--crema-oscura);
+  box-shadow: 0 2px 8px rgba(92,61,46,0.08);
+  transition: all 0.25s;
+}
+
+.receta-item:hover {
+  border-left-color: var(--terracota);
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(192,98,42,0.15);
 }
 
 .titulo-link {
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #2c3e50;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--marron);
   cursor: pointer;
   transition: color 0.2s;
 }
 
-.titulo-link:hover {
-  color: #42b983;
-}
+.titulo-link:hover { color: var(--terracota); }
 
-/* Botones y Acciones */
+/* ── BOTONES ACCIÓN ── */
+.acciones { display: flex; gap: 4px; }
+
 .acciones button {
   background: none;
   border: none;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
-  margin-left: 8px;
-  transition: transform 0.1s;
-}
-
-.acciones button:hover {
-  transform: scale(1.2);
-}
-
-/* Formularios y Vistas de Detalle */
-.form-contenedor, .detalle-card {
-  background: white;
-  padding: 2rem;
+  padding: 6px 8px;
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s;
 }
 
-.campo {
+.acciones button:hover { background: var(--crema-oscura); transform: scale(1.15); }
+
+/* ── ESTADO VACÍO ── */
+.lista p {
+  text-align: center;
+  color: var(--texto-suave);
+  font-style: italic;
+  padding: 2rem;
+  background: white;
+  border-radius: 10px;
+  border: 2px dashed var(--crema-oscura);
+}
+
+/* ── PANELES LATERALES ── */
+.paneles-laterales { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ── DETALLE Y FORM ── */
+.detalle-card, .form-contenedor {
+  background: white;
+  padding: 1.8rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(92,61,46,0.12);
+  border-top: 4px solid var(--terracota);
+}
+
+.detalle-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--marron);
+  margin-bottom: 1rem;
+}
+
+.detalle-card h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--terracota);
+  margin: 1rem 0 0.3rem;
+}
+
+.detalle-card hr {
+  border: none;
+  border-top: 1px solid var(--crema-oscura);
+  margin-bottom: 0.8rem;
+}
+
+.detalle-card p { color: var(--texto-suave); line-height: 1.7; font-size: 0.95rem; }
+
+/* ── FORMULARIO ── */
+.form-contenedor h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--marron);
   margin-bottom: 1.2rem;
 }
 
+.campo { margin-bottom: 1rem; }
+
 .campo label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  color: var(--marron-claro);
+  margin-bottom: 0.4rem;
 }
 
 input, textarea {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
-  font-family: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--crema-oscura);
+  border-radius: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--crema);
+  transition: border-color 0.2s;
 }
 
 input:focus, textarea:focus {
-  border-color: #42b983;
+  border-color: var(--terracota);
   outline: none;
+  background: white;
 }
+
+textarea { resize: vertical; min-height: 80px; }
 
 .btn-guardar, .btn-cerrar {
-  background-color: #42b983;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
   width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
 }
+
+.btn-guardar {
+  background: var(--terracota);
+  color: white;
+}
+
+.btn-guardar:hover { background: var(--terracota-claro); transform: translateY(-1px); }
 
 .btn-cerrar {
-  background-color: #e74c3c;
-  margin-top: 15px;
+  background: transparent;
+  color: var(--marron-claro);
+  border: 1.5px solid var(--crema-oscura);
+  margin-top: 0.5rem;
 }
 
-button:hover {
-  opacity: 0.9;
+.btn-cerrar:hover { background: var(--crema-oscura); }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--crema-oscura);
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+footer strong {
+  font-family: 'Playfair Display', serif;
+  color: var(--marron);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .contenedor-principal { grid-template-columns: 1fr; }
+  .hero-banner { flex-direction: column; text-align: center; gap: 1rem; }
+  .navbar { flex-direction: column; gap: 0.8rem; padding: 1rem; }
 }

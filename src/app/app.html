@@ -1,14 +1,25 @@
 <nav class="navbar">
   <div class="nav-marca">
-    <h1>🍳 Libro de Recetas</h1>
+    <h1>🍳 Libro de <span>Recetas</span></h1>
   </div>
   <div class="enlaces">
-    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
-    <a routerLink="/agregar" routerLinkActive="activo">Agregar Receta</a>
-    <a routerLink="/favoritos" routerLinkActive="activo">Favoritos</a>
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{exact: true}">🏠 Inicio</a>
+    <a routerLink="/agregar" routerLinkActive="activo">✏️ Nueva Receta</a>
+    <a routerLink="/favoritos" routerLinkActive="activo">❤️ Favoritas</a>
   </div>
 </nav>
 
 <main class="contenido">
+  <div class="hero-banner">
+    <div class="hero-texto">
+      <h2>Tu recetario personal</h2>
+      <p>Guarda, organiza y disfruta tus recetas favoritas en un solo lugar.</p>
+    </div>
+    <div class="hero-emoji">🥘</div>
+  </div>
   <router-outlet></router-outlet>
 </main>
+
+<footer>
+  <strong>📖 Libro de Recetas</strong> — Hecho con amor y un toque de sazón 🌿
+</footer>
